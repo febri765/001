@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Febos Setup</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #000;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .screen {
+        width: 360px;
+        height: 640px;
+        background: #111;
+        border-radius: 30px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .hidden { display: none; }
+    button {
+        padding: 10px 20px;
+        margin: 5px 0;
+        border: none;
+        border-radius: 10px;
+        background: #0af;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        width: 80%;
+    }
+    input {
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 10px;
+        border: none;
+        width: 80%;
+        font-size: 16px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Boot Screen -->
+<div class="screen" id="bootScreen">
+    <h1>Febos</h1>
+    <p>Booting...</p>
+</div>
+
+<!-- Hello Screen -->
+<div class="screen hidden" id="helloScreen">
+    <h1>Hello</h1>
+    <p>Welcome to Febos!</p>
+    <button onclick="nextScreen('languageScreen')">Mulai</button>
+</div>
+
+<!-- Language Screen -->
+<div class="screen hidden" id="languageScreen">
+    <h2>Pilih Bahasa</h2>
+    <button onclick="nextScreen('countryScreen')">Indonesia</button>
+    <button onclick="nextScreen('countryScreen')">English</button>
+    <button onclick="nextScreen('countryScreen')">Bahasa Jawa</button>
+    <button onclick="nextScreen('countryScreen')">Sunda</button>
+    <button onclick="nextScreen('countryScreen')">Arab</button>
+    <button onclick="nextScreen('countryScreen')">Mandarin</button>
+    <button onclick="nextScreen('countryScreen')">Spanyol</button>
+    <button onclick="nextScreen('countryScreen')">Prancis</button>
+</div>
+
+<!-- Country Screen -->
+<div class="screen hidden" id="countryScreen">
+    <h2>Pilih Negara</h2>
+    <button onclick="nextScreen('wifiScreen')">Indonesia</button>
+    <button onclick="nextScreen('wifiScreen')">United States</button>
+    <button onclick="nextScreen('wifiScreen')">Japan</button>
+    <button onclick="nextScreen('wifiScreen')">China</button>
+    <button onclick="nextScreen('wifiScreen')">Arab Saudi</button>
+    <button onclick="nextScreen('wifiScreen')">Jerman</button>
+    <button onclick="nextScreen('wifiScreen')">Spanyol</button>
+    <button onclick="nextScreen('wifiScreen')">Perancis</button>
+</div>
+
+<!-- Wi-Fi Screen -->
+<div class="screen hidden" id="wifiScreen">
+    <h2>Koneksi Wi-Fi</h2>
+    <input type="text" placeholder="Nama Wi-Fi" id="wifiName">
+    <input type="password" placeholder="Password Wi-Fi" id="wifiPass">
+    <button onclick="nextScreen('passcodeScreen')">Lanjut</button>
+</div>
+
+<!-- Passcode Screen -->
+<div class="screen hidden" id="passcodeScreen">
+    <h2>Buat Passcode</h2>
+    <input type="password" placeholder="Masukkan passcode" id="passcode1">
+    <input type="password" placeholder="Konfirmasi passcode" id="passcode2">
+    <button onclick="checkPasscode()">Lanjut</button>
+</div>
+
+<!-- Febos ID Screen -->
+<div class="screen hidden" id="idScreen">
+    <h2>Buat Akun Febos</h2>
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button onclick="nextScreen('finishScreen')">Lanjut</button>
+    <button onclick="nextScreen('finishScreen')">Lewati</button>
+</div>
+
+<!-- Finish Screen -->
+<div class="screen hidden" id="finishScreen">
+    <h2>Setup Selesai!</h2>
+    <p>Selamat, Febos siap digunakan 😎</p>
+</div>
+
+<script>
+function nextScreen(nextId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+    document.getElementById(nextId).classList.remove('hidden');
+}
+
+function checkPasscode() {
+    const p1 = document.getElementById('passcode1').value;
+    const p2 = document.getElementById('passcode2').value;
+    if(p1 === '' || p2 === '') {
+        alert('Passcode tidak boleh kosong!');
+        return;
+    }
+    if(p1 !== p2) {
+        alert('Passcode tidak sama!');
+        return;
+    }
+    nextScreen('idScreen');
+}
+
+// Simulasi booting
+setTimeout(() => {
+    nextScreen('helloScreen');
+}, 3000);
+</script>
+
+</body>
+</html>
